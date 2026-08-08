@@ -41,6 +41,7 @@
   import projectImage2 from '@/assets/portfolio.jpeg'
   import projectImage3 from '@/assets/netflix.jpeg'
   import projectImage0 from '@/assets/protium_picture.png'
+  import projectImage4 from '@/assets/crashmon.png'
   const projects = [
     {
       num: 'P-01',
@@ -54,6 +55,16 @@
     },
     {
       num: 'P-02',
+      title: 'Crashmon',
+      description: 'A Linux crash daemon that keeps an eye on the systemd journal for crashes, OOM kills and GPU hangs, and turns them into readable reports with explanations. Desktop GUI included, no root access needed.',
+      image: projectImage4,
+      links: [
+        { text: 'Code', url: 'https://github.com/Tzyber/crashmon' },
+      ],
+      tags: ['Rust', 'egui', 'systemd', 'Linux'],
+    },
+    {
+      num: 'P-03',
       title: 'Twitch Chat Bot',
       description: 'A Twitch chat bot that reacts to subscriptions, gifted subs and Bit cheers in real time and doubles as a quiz bot for the stream.',
       image: projectImage1,
@@ -63,7 +74,7 @@
       tags: ['JavaScript', 'Express'],
     },
     {
-      num: 'P-03',
+      num: 'P-04',
       title: 'Portfolio',
       description: 'This site. Built from scratch in Vue 3, Vuetify and TypeScript an evolving playground where new ideas land first.',
       image: projectImage2,
@@ -73,7 +84,7 @@
       tags: ['TypeScript', 'Vue', 'Vuetify'],
     },
     {
-      num: 'P-04',
+      num: 'P-05',
       title: 'Netflix Clone',
       description: 'A Netflix UI recreation (Orbit) exploring layout, routing and responsive design across breakpoints.',
       image: projectImage3,
