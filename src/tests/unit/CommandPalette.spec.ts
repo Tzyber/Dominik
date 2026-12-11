@@ -1,4 +1,4 @@
-import { mount, type VueWrapper } from '@vue/test-utils'
+import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
@@ -28,6 +28,7 @@ describe('CommandPalette.vue', () => {
   afterEach(() => {
     wrapper?.unmount()
     wrapper = null
+    document.body.innerHTML = ''
   })
 
   it('opens via store, filters commands by search query, and switches theme/locale', async () => {
@@ -37,29 +38,28 @@ describe('CommandPalette.vue', () => {
 
     const store = useAppStore()
     wrapper = mount(CommandPalette, {
+      attachTo: document.body,
       global: {
         plugins: [router],
-        stubs: {
-          Teleport: true,
-        },
       },
     })
 
-    expect(wrapper.find('.palette-dialog').exists()).toBe(false)
+    const body = new DOMWrapper(document.body)
+    expect(body.find('.palette-dialog').exists()).toBe(false)
 
     store.openCommandPalette()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.find('.palette-dialog').exists()).toBe(true)
+    expect(body.find('.palette-dialog').exists()).toBe(true)
 
-    const input = wrapper.find('.palette-input')
+    const input = body.find('.palette-input')
     await input.setValue('Protium')
-    const items = wrapper.findAll('.palette-item')
+    const items = body.findAll('.palette-item')
     expect(items.length).toBe(1)
     expect(items[0].text()).toContain('Protium')
 
     await input.setValue('theme')
-    const themeItems = wrapper.findAll('.palette-item')
+    const themeItems = body.findAll('.palette-item')
     expect(themeItems.length).toBe(1)
     await themeItems[0].trigger('click')
 
@@ -68,9 +68,16 @@ describe('CommandPalette.vue', () => {
 
     store.openCommandPalette()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.palette-input').setValue('language')
-    await wrapper.find('.palette-item').trigger('click')
+    await body.find('.palette-input').setValue('language')
+    await body.find('.palette-item').trigger('click')
 
     expect(store.locale).toBe('de')
+
+    store.openCommandPalette()
+    await wrapper.vm.$nextTick()
+    const escButton = body.find('button.kbd-esc')
+    expect(escButton.exists()).toBe(true)
+    await escButton.trigger('click')
+    expect(store.commandPaletteOpen).toBe(false)
   })
 })

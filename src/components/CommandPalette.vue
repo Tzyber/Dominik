@@ -38,7 +38,14 @@
               type="text"
               @keydown="onInputKeydown"
             >
-            <kbd class="kbd-esc" @click="close">ESC</kbd>
+            <button
+              :aria-label="t.palette.hintClose"
+              class="kbd-esc"
+              type="button"
+              @click="close"
+            >
+              ESC
+            </button>
           </div>
 
           <div v-if="filteredItems.length === 0" class="palette-empty">
@@ -411,6 +418,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-faint);
+  background: transparent;
   border: 1px solid var(--hairline);
   border-radius: 6px;
   padding: 3px 7px;

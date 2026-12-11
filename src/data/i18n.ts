@@ -233,7 +233,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       eyebrow: 'Live-Inspektor · Crashmon Core',
       title: 'Wie Crashmon kryptische Linux-Logs lesbar macht',
       subtitle:
-        'Wähle einen echten Vorfall und schalte zwischen roher `journalctl`-Ausgabe und der strukturierten Crashmon-Diagnose um.',
+        'Wähle einen echten Vorfall und schalte zwischen roher journalctl-Ausgabe und der strukturierten Crashmon-Diagnose um.',
       scenariosAria: 'Absturz-Szenarien',
       viewModeAria: 'Ansichtsmodus',
       modeReport: 'Crashmon-Bericht',
@@ -414,7 +414,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       eyebrow: 'Live Inspector · Crashmon Core',
       title: 'How Crashmon turns cryptic Linux logs into clear reports',
       subtitle:
-        'Pick an incident below and toggle between raw `journalctl` output and Crashmon’s structured diagnosis.',
+        'Pick an incident below and toggle between raw journalctl output and Crashmon’s structured diagnosis.',
       scenariosAria: 'Crash scenarios',
       viewModeAria: 'View mode',
       modeReport: 'Crashmon Report',

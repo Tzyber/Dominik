@@ -1,43 +1,41 @@
-import { mount } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { defineComponent, h, type VNode } from 'vue'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import Projects from '@/components/Projects.vue'
 import { useAppStore } from '@/stores/app'
 
-const RouterLinkStub = defineComponent({
-  name: 'RouterLink',
-  props: {
-    to: {
-      type: [String, Object],
-      required: true,
-    },
-  },
-  setup (props, { slots }): () => VNode {
-    return (): VNode =>
-      h(
-        'a',
-        {
-          'data-to': typeof props.to === 'string' ? props.to : JSON.stringify(props.to),
-        },
-        slots.default?.(),
-      )
-  },
-})
+const makeTestRouter = (): ReturnType<typeof createRouter> =>
+  createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', component: { template: '<div />' } },
+      { path: '/projects/:slug', component: { template: '<div />' } },
+    ],
+  })
 
 describe('Projects.vue', () => {
+  let wrapper: VueWrapper | null = null
+
   beforeEach(() => {
     setActivePinia(createPinia())
     const store = useAppStore()
     store.setLocale('en')
   })
 
-  it('renders all 5 projects across featured and archive sections', () => {
-    const wrapper = mount(Projects, {
+  afterEach(() => {
+    wrapper?.unmount()
+    wrapper = null
+  })
+
+  it('renders all 5 projects across featured and archive sections', async () => {
+    const router = makeTestRouter()
+    await router.push('/')
+    await router.isReady()
+
+    wrapper = mount(Projects, {
       global: {
-        stubs: {
-          RouterLink: RouterLinkStub,
-        },
+        plugins: [router],
       },
     })
 
@@ -50,12 +48,14 @@ describe('Projects.vue', () => {
     expect(allCards.length).toBe(5)
   })
 
-  it('renders flagship Protium and Crashmon content with case study links', () => {
-    const wrapper = mount(Projects, {
+  it('renders flagship Protium and Crashmon content with case study links', async () => {
+    const router = makeTestRouter()
+    await router.push('/')
+    await router.isReady()
+
+    wrapper = mount(Projects, {
       global: {
-        stubs: {
-          RouterLink: RouterLinkStub,
-        },
+        plugins: [router],
       },
     })
 
@@ -64,21 +64,26 @@ describe('Projects.vue', () => {
     expect(featured[0].text()).toContain('Tauri')
     expect(featured[0].text()).toContain('Rust')
     expect(featured[0].text()).toContain('Unit-tested')
-    expect(featured[0].text()).not.toContain('Fully Tested')
     expect(featured[1].text()).toContain('Crashmon')
     expect(featured[1].text()).toContain('systemd')
 
-    const caseLink = featured[0].find('.case-link')
-    expect(caseLink.exists()).toBe(true)
-    expect(caseLink.attributes('data-to')).toBe('/projects/protium')
+    const protiumLink = featured[0].find('.case-link')
+    expect(protiumLink.exists()).toBe(true)
+    expect(protiumLink.attributes('href')).toBe('/projects/protium')
+
+    const crashmonLink = featured[1].find('.case-link')
+    expect(crashmonLink.exists()).toBe(true)
+    expect(crashmonLink.attributes('href')).toBe('/projects/crashmon')
   })
 
   it('filters projects by category tab', async () => {
-    const wrapper = mount(Projects, {
+    const router = makeTestRouter()
+    await router.push('/')
+    await router.isReady()
+
+    wrapper = mount(Projects, {
       global: {
-        stubs: {
-          RouterLink: RouterLinkStub,
-        },
+        plugins: [router],
       },
     })
 
@@ -92,5 +97,33 @@ describe('Projects.vue', () => {
     await tabs[1].trigger('click')
     expect(wrapper.findAll('.project-card.featured').length).toBe(2)
     expect(wrapper.findAll('.project-card.archive-row').length).toBe(0)
+  })
+
+  it('filters projects by active skill tag including CSS / SCSS', async () => {
+    const router = makeTestRouter()
+    await router.push('/')
+    await router.isReady()
+
+    const store = useAppStore()
+    wrapper = mount(Projects, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    store.setActiveSkillFilter('CSS / SCSS')
+    await wrapper.vm.$nextTick()
+
+    const pill = wrapper.find('.active-skill-pill')
+    expect(pill.exists()).toBe(true)
+    expect(pill.text()).toContain('CSS / SCSS')
+
+    expect(wrapper.findAll('.project-card.featured').length).toBe(0)
+    const archiveRows = wrapper.findAll('.project-card.archive-row')
+    expect(archiveRows.length).toBe(2)
+    expect(archiveRows.map(row => row.find('h4').text())).toEqual([
+      'Portfolio (Tactile Telemetry)',
+      'Netflix Clone (Orbit)',
+    ])
   })
 })

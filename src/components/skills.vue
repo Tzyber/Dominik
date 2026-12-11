@@ -11,13 +11,21 @@
       </div>
 
       <div class="skills-grid">
-        <button
+        <component
+          :is="skill.projectSlugs.length > 0 ? 'button' : 'div'"
           v-for="skill in group.items"
           :key="skill.id"
-          :aria-pressed="appStore.activeSkillFilter === skill.filterTag"
-          :class="['skill', 'spotlight-card', { active: appStore.activeSkillFilter === skill.filterTag }]"
-          type="button"
-          @click="onSkillClick(skill.filterTag)"
+          :aria-pressed="skill.projectSlugs.length > 0 ? appStore.activeSkillFilter === skill.filterTag : undefined"
+          :class="[
+            'skill',
+            'spotlight-card',
+            {
+              active: skill.projectSlugs.length > 0 && appStore.activeSkillFilter === skill.filterTag,
+              'static-skill': skill.projectSlugs.length === 0,
+            },
+          ]"
+          :type="skill.projectSlugs.length > 0 ? 'button' : undefined"
+          @click="onSkillClick(skill)"
           @mousemove="onPointerMove"
         >
           <span class="corner tl" /><span class="corner tr" />
@@ -34,7 +42,7 @@
 
           <span class="name">{{ skill.name }}</span>
           <span class="detail">{{ l(skill.detail) }}</span>
-        </button>
+        </component>
       </div>
     </div>
   </div>
@@ -44,7 +52,7 @@
   import { useI18n } from '@/composables/useI18n'
   import { useSpotlight } from '@/composables/useSpotlight'
   import { SKILL_GROUPS } from '@/data/portfolio'
-  import type { SkillIconKey } from '@/data/types'
+  import type { SkillIconKey, SkillItem } from '@/data/types'
   import { useAppStore } from '@/stores/app'
 
   const appStore = useAppStore()
@@ -66,8 +74,9 @@
     ai: '<svg class="logo" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" fill="none"><path stroke="#7C8CFF" stroke-width="10" stroke-linecap="round" d="M70 78l58 42M70 178l58-58M128 120l58-24M128 120l58 68"/><circle cx="70" cy="78" r="20" fill="#7C8CFF"/><circle cx="70" cy="178" r="20" fill="#7C8CFF" opacity=".75"/><circle cx="128" cy="120" r="24" fill="#4FD6C4"/><circle cx="186" cy="96" r="16" fill="#7C8CFF" opacity=".75"/><circle cx="186" cy="188" r="16" fill="#7C8CFF"/><path fill="#FF5C9A" d="M206 34l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/></svg>',
   }
 
-  const onSkillClick = (filterTag: string): void => {
-    appStore.setActiveSkillFilter(filterTag)
+  const onSkillClick = (skill: SkillItem): void => {
+    if (skill.projectSlugs.length === 0) return
+    appStore.setActiveSkillFilter(skill.filterTag)
     if (appStore.activeSkillFilter && typeof document !== 'undefined') {
       const el = document.getElementById('projects')
       if (el && typeof el.scrollIntoView === 'function') {
@@ -127,6 +136,20 @@
   transform: translateY(-3px);
   border-color: var(--signal);
   background: var(--panel-2);
+}
+
+.skill.static-skill {
+  cursor: default;
+}
+
+.skill.static-skill:hover {
+  transform: none;
+  border-color: var(--hairline);
+  background: var(--panel);
+}
+
+.skill.static-skill:hover .corner {
+  opacity: 0;
 }
 
 .skill-top {

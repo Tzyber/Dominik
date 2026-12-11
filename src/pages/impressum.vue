@@ -35,9 +35,9 @@
 
 <style scoped>
 .legal {
-  min-height: 100vh;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   padding: 120px 24px 80px;
 }
 .legal-card {

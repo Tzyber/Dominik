@@ -86,6 +86,8 @@ body,
 }
 
 #app {
+  display: flex;
+  flex-direction: column;
   position: relative;
   overflow-x: clip;
   background-image:
@@ -94,6 +96,10 @@ body,
     radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
   background-size: auto, auto, 28px 28px;
   background-position: 0 0, 0 0, 0 0;
+}
+
+#app > main {
+  flex: 1 0 auto;
 }
 
 ::selection {

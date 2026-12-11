@@ -95,8 +95,8 @@ export const FEATURED_PROJECTS: Project[] = [
             en: 'UI-free Rust core first',
           },
           detail: {
-            de: 'Parser für Steam-Manifeste, Versionsabgleich und Prefix-Validierung laufen komplett ohne GUI-State. So lassen sich alle kritischen Pfade per `cargo test` deterministisch testen.',
-            en: 'Steam manifest parsing, version comparison, and prefix validation have zero dependency on windowing or Tauri state, allowing fast deterministic unit tests via `cargo test`.',
+            de: 'Parser für Steam-Manifeste, Versionsabgleich und Prefix-Validierung laufen komplett ohne GUI-State. So lassen sich alle kritischen Pfade per cargo test deterministisch testen.',
+            en: 'Steam manifest parsing, version comparison, and prefix validation have zero dependency on windowing or Tauri state, allowing fast deterministic unit tests via cargo test.',
           },
         },
         {
@@ -161,12 +161,12 @@ export const FEATURED_PROJECTS: Project[] = [
       },
       platform: 'Linux · Rust · systemd · egui',
       problem: {
-        de: 'Wenn unter Linux ein Spiel abstürzt, der OOM-Killer zuschlägt oder ein GPU-Ring zurückgesetzt wird, landen die Hinweise tief vergraben in tausenden Zeilen von `journalctl`. Für den Alltag fehlt ein leichtgewichtiger Wächter, der Vorfälle automatisch erkennt und einordnet.',
-        en: 'When an app segfaults, the OOM killer intervenes, or a GPU ring resets on Linux, the evidence is buried in dense `journalctl` output. Everyday users lack a lightweight watcher that spots incidents and explains why they happened.',
+        de: 'Wenn unter Linux ein Spiel abstürzt, der OOM-Killer zuschlägt oder ein GPU-Ring zurückgesetzt wird, landen die Hinweise tief vergraben in tausenden Zeilen von journalctl. Für den Alltag fehlt ein leichtgewichtiger Wächter, der Vorfälle automatisch erkennt und einordnet.',
+        en: 'When an app segfaults, the OOM killer intervenes, or a GPU ring resets on Linux, the evidence is buried in dense journalctl output. Everyday users lack a lightweight watcher that spots incidents and explains why they happened.',
       },
       architectureSummary: {
-        de: 'Crashmon läuft als unprivilegierter User-Service im Hintergrund, liest Ereignisse aus dem systemd-Journal über User-Gruppenrechte, klassifiziert Muster über eine modulare Regel-Engine und bereitet die Ergebnisse in einer sofort startenden Rust/`egui`-Oberfläche auf.',
-        en: 'Crashmon runs as an unprivileged user daemon, tails `systemd` journal events without root escalation, classifies failure signatures through a rule engine, and surfaces readable reports inside a native `egui` desktop window.',
+        de: 'Crashmon läuft als unprivilegierter User-Service im Hintergrund, liest Ereignisse aus dem systemd-Journal über User-Gruppenrechte, klassifiziert Muster über eine modulare Regel-Engine und bereitet die Ergebnisse in einer sofort startenden Rust/egui-Oberfläche auf.',
+        en: 'Crashmon runs as an unprivileged user daemon, tails systemd journal events without root escalation, classifies failure signatures through a rule engine, and surfaces readable reports inside a native egui desktop window.',
       },
       architectureNodes: [
         {
@@ -201,8 +201,8 @@ export const FEATURED_PROJECTS: Project[] = [
             en: 'Strictly unprivileged by design',
           },
           detail: {
-            de: 'Über reguläre `systemd-journal`-Leserechte bleibt die Angriffsfläche minimal – kein `sudo`, kein privilegierter Systemdienst nötig.',
-            en: 'Operating strictly with user journal read access minimizes privilege surface—no `sudo` prompts or root daemons required.',
+            de: 'Über reguläre systemd-journal-Leserechte bleibt die Angriffsfläche minimal – kein sudo, kein privilegierter Systemdienst nötig.',
+            en: 'Operating strictly with user journal read access minimizes privilege surface—no sudo prompts or root daemons required.',
           },
         },
         {
@@ -221,8 +221,8 @@ export const FEATURED_PROJECTS: Project[] = [
             en: 'Pattern matching paired with plain-language explanations',
           },
           detail: {
-            de: 'Statt nur Rohtext zu filtern, ordnet Crashmon Kernel-Signaturen (z. B. `drm:amdgpu_job_timedout` oder `Out of memory`) direkt verständlichen Ursachen und nächsten Schritten zu.',
-            en: 'Instead of just grepping text, Crashmon maps kernel signatures (`amdgpu_job_timedout`, `Out of memory`, `SIGSEGV`) to plain-language causes and concrete next steps.',
+            de: 'Statt nur Rohtext zu filtern, ordnet Crashmon Kernel-Signaturen (z. B. drm:amdgpu_job_timedout oder Out of memory) direkt verständlichen Ursachen und nächsten Schritten zu.',
+            en: 'Instead of just grepping text, Crashmon maps kernel signatures (amdgpu_job_timedout, Out of memory, SIGSEGV) to plain-language causes and concrete next steps.',
           },
         },
       ],
@@ -351,7 +351,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'css',
         name: 'CSS / SCSS',
-        filterTag: 'Tailwind',
+        filterTag: 'CSS / SCSS',
         iconKey: 'css',
         detail: {
           de: 'Design Tokens, Grid/Bento-Layouts, Motion & Print-Styles',
@@ -525,14 +525,14 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     now: true,
   },
   {
-    title: 'Certification',
+    title: 'SAP Foundation Level',
     role: {
       de: 'Zertifizierung',
-      en: 'Enterprise Certification',
+      en: 'Certification',
     },
     description: {
-      de: 'SAP Foundation Level erfolgreich abgeschlossen.',
-      en: 'SAP Foundation Level.',
+      de: 'Enterprise-Prozesse, Systemgrundlagen und Geschäftsabläufe im SAP-Ökosystem.',
+      en: 'Enterprise processes, system fundamentals, and business workflows in the SAP ecosystem.',
     },
     date: '2026',
     now: false,
@@ -558,15 +558,15 @@ export const CRASHMON_SCENARIOS: CrashScenario[] = [
     component: 'rust-analyzer (PID 18492)',
     summary: {
       de: 'Der Linux-Kernel hat den Prozess „rust-analyzer“ beendet, weil der freie Arbeitsspeicher (12,1 GB RSS) erschöpft war.',
-      en: 'The Linux kernel terminated `rust-analyzer` because physical memory was exhausted (12.1 GB RSS consumed).',
+      en: 'The Linux kernel terminated rust-analyzer because physical memory was exhausted (12.1 GB RSS consumed).',
     },
     rootCause: {
-      de: 'Kein klassischer Programmierfehler: Mehrere parallele Build-/Indexing-Prozesse haben den physischen RAM plus Swap aufgebraucht, woraufhin `oom-killer` den größten Speicherverbraucher schützte.',
-      en: 'Not a code crash: concurrent builds and indexing filled RAM and swap, triggering `oom-killer` to reclaim memory by terminating the top consumer.',
+      de: 'Kein klassischer Programmierfehler: Mehrere parallele Build-/Indexing-Prozesse haben den physischen RAM plus Swap aufgebraucht, woraufhin oom-killer den größten Speicherverbraucher schützte.',
+      en: 'Not a code crash: concurrent builds and indexing filled RAM and swap, triggering oom-killer to reclaim memory by terminating the top consumer.',
     },
     recommendation: {
-      de: 'Parallele Cargo-Jobs begrenzen (`CARGO_BUILD_JOBS`), zram/Swap-Headroom prüfen oder schwere Workspace-Scans drosseln.',
-      en: 'Cap parallel Cargo jobs (`CARGO_BUILD_JOBS`), verify zram/swap headroom, or exclude large artifact folders from indexing.',
+      de: 'Parallele Cargo-Jobs begrenzen (CARGO_BUILD_JOBS), zram/Swap-Headroom prüfen oder schwere Workspace-Scans drosseln.',
+      en: 'Cap parallel Cargo jobs (CARGO_BUILD_JOBS), verify zram/swap headroom, or exclude large artifact folders from indexing.',
     },
   },
   {
@@ -590,8 +590,8 @@ export const CRASHMON_SCENARIOS: CrashScenario[] = [
       en: 'The GPU graphics ring stopped responding; the kernel triggered a hardware reset and recovered.',
     },
     rootCause: {
-      de: 'Ein DirectX12-zu-Vulkan-Compute-Job (`vkd3d_queue`, PID 24910) hat die Timeout-Schwelle überschritten — typisch bei Shader-Stalls oder instabilem Undervolting.',
-      en: 'A DirectX12-to-Vulkan submission (`vkd3d_queue`, PID 24910) exceeded the shader watchdog timeout—commonly tied to shader hangs or aggressive GPU undervolting.',
+      de: 'Ein DirectX12-zu-Vulkan-Compute-Job (vkd3d_queue, PID 24910) hat die Timeout-Schwelle überschritten — typisch bei Shader-Stalls oder instabilem Undervolting.',
+      en: 'A DirectX12-to-Vulkan submission (vkd3d_queue, PID 24910) exceeded the shader watchdog timeout—commonly tied to shader hangs or aggressive GPU undervolting.',
     },
     recommendation: {
       de: 'Proton-/Mesa-Version prüfen (z. B. via Protium auf aktuelles GE-Proton wechseln) und GPU-Takt-/Spannungs-Profile auf Stock testen.',
@@ -614,16 +614,16 @@ export const CRASHMON_SCENARIOS: CrashScenario[] = [
     ],
     component: 'media-thumbgen → libavcodec.so.60',
     summary: {
-      de: 'Ungültiger Speicherzugriff (Null-Pointer-Offset +0x18) in der Codec-Bibliothek `libavcodec.so.60`.',
-      en: 'Invalid memory read (near-null pointer offset `+0x18`) inside `libavcodec.so.60`.',
+      de: 'Ungültiger Speicherzugriff (Null-Pointer-Offset +0x18) in der Codec-Bibliothek libavcodec.so.60.',
+      en: 'Invalid memory read (near-null pointer offset +0x18) inside libavcodec.so.60.',
     },
     rootCause: {
       de: 'Der Thumbnail-Worker hat ein beschädigtes oder nicht initialisiertes Medien-Frame-Objekt ohne Null-Check an FFmpeg übergeben.',
       en: 'The thumbnail worker dereferenced an uninitialized or malformed frame struct before handing it off to FFmpeg.',
     },
     recommendation: {
-      de: 'Auslösende Datei im Coredump-Kontext isolieren und `ffmpeg`/`libavcodec` Paketversion auf bekannte Regressionen prüfen.',
-      en: 'Inspect the offending input file triggering `media-thumbgen` and check distro updates for `libavcodec` regressions.',
+      de: 'Auslösende Datei im Coredump-Kontext isolieren und ffmpeg/libavcodec Paketversion auf bekannte Regressionen prüfen.',
+      en: 'Inspect the offending input file triggering media-thumbgen and check distro updates for libavcodec regressions.',
     },
   },
 ]

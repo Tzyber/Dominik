@@ -179,7 +179,7 @@
   ])
 
   const onDrawerClick = (e: MouseEvent): void => {
-    if ((e.target as HTMLElement).tagName === 'A') {
+    if ((e.target as HTMLElement).closest('a')) {
       menuOpen.value = false
     }
   }

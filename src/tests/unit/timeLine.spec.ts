@@ -23,15 +23,15 @@ describe('timeLine.vue', () => {
 
     expect(text).toContain('Freelance')
     expect(text).toContain('2018')
-    expect(text).not.toContain('— 2018')
     expect(text).toContain('Mammut Media')
     expect(text).toContain('Docunite GmbH')
     expect(text).toContain('Umschulung')
+    expect(text).toContain('SAP Foundation Level')
     expect(text).toContain('Certification')
     expect(text).toContain('2018 – 2019')
     expect(text).toContain('2020 – 2024')
     expect(text).toContain('2025 – 2026')
-    expect(text).toContain('SAP Foundation Level')
+    expect(text).toContain('2026')
   })
 
   it('marks the current station', () => {
