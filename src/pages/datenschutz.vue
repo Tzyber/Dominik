@@ -16,8 +16,7 @@
         Dominik Dörrier<br>
         Lothringerstraße 41<br>
         42107 Wuppertal, Deutschland<br>
-        E-Mail: <a href="mailto:mail@dominik-webdeveloper.com">mail@dominik-webdeveloper.com</a><br>
-        Telefon: <a href="tel:015252813804">01525 281 38 04</a>
+        E-Mail: <a href="mailto:mail@dominik-webdeveloper.com">mail@dominik-webdeveloper.com</a>
       </p>
 
       <h2>3. Hosting &amp; Server-Logfiles</h2>

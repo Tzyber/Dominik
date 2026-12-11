@@ -12,7 +12,6 @@
 
       <h2>Kontakt</h2>
       <p>
-        Telefon: 01525 281 38 04<br>
         E-Mail: <a href="mailto:mail@dominik-webdeveloper.com">mail@dominik-webdeveloper.com</a>
       </p>
 

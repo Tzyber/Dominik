@@ -22,6 +22,8 @@ describe('timeLine.vue', () => {
     const text = wrapper.text()
 
     expect(text).toContain('Freelance')
+    expect(text).toContain('2018')
+    expect(text).not.toContain('— 2018')
     expect(text).toContain('Mammut Media')
     expect(text).toContain('Docunite GmbH')
     expect(text).toContain('Umschulung')

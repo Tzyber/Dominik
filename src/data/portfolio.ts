@@ -29,14 +29,14 @@ export const FEATURED_PROJECTS: Project[] = [
     featured: true,
     image: protiumImg,
     summary: {
-      de: 'Schlanke Linux-Desktop-App für Steam- & Proton-Verwaltung: Bibliothek mit ProtonDB-Ratings, GE-Proton-Versionsmanagement und sauberem Fehlerhandling. Tauri-v2-Shell mit UI-freiem, vollständig getestetem Rust-Kern.',
-      en: 'A lightweight Linux desktop app for Steam/Proton housekeeping: library overview with ProtonDB ratings, GE-Proton version management, and clean error handling. Tauri v2 shell with a UI-free, fully tested Rust core.',
+      de: 'Schlanke Linux-Desktop-App für Steam- & Proton-Verwaltung: Bibliothek mit ProtonDB-Ratings, GE-Proton-Versionsmanagement und sauberem Fehlerhandling. Tauri-v2-Shell mit UI-freiem, unit-getestetem Rust-Kern.',
+      en: 'A lightweight Linux desktop app for Steam/Proton housekeeping: library overview with ProtonDB ratings, GE-Proton version management, and clean error handling. Tauri v2 shell with a UI-free, unit-tested Rust core.',
     },
     tags: ['TypeScript', 'Vue', 'Rust', 'Tauri'],
     metrics: [
       { de: 'Tauri v2 Shell', en: 'Tauri v2 Shell' },
       { de: 'UI-freier Rust-Core', en: 'UI-free Rust Core' },
-      { de: 'Unit-getestet', en: 'Fully Tested' },
+      { de: 'Unit-getestet', en: 'Unit-tested' },
     ],
     links: [
       {
@@ -482,7 +482,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
       de: 'Selbstständig als Webdesigner & Frontend-Entwickler für erste Kundenprojekte.',
       en: 'Self-employed as web designer & developer.',
     },
-    date: '— 2018',
+    date: '2018',
     now: false,
   },
   {

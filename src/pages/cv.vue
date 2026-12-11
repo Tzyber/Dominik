@@ -276,7 +276,7 @@
 
 .cv-tags span {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--ink-dim);
   border: 1px solid var(--hairline);
   background: var(--panel-2);
@@ -292,7 +292,7 @@
 
 .cv-facts dt {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-faint);
 }
 

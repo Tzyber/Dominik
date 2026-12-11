@@ -63,6 +63,8 @@ describe('Projects.vue', () => {
     expect(featured[0].text()).toContain('Protium')
     expect(featured[0].text()).toContain('Tauri')
     expect(featured[0].text()).toContain('Rust')
+    expect(featured[0].text()).toContain('Unit-tested')
+    expect(featured[0].text()).not.toContain('Fully Tested')
     expect(featured[1].text()).toContain('Crashmon')
     expect(featured[1].text()).toContain('systemd')
 

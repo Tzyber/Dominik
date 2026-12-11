@@ -90,7 +90,7 @@
 
 .group-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--signal);
@@ -149,7 +149,7 @@
 
 .proj-count {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.05em;
   color: var(--aurora-teal);
   background: var(--teal-soft);

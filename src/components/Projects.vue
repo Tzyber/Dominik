@@ -2,7 +2,7 @@
   <div class="projects-wrap">
     <!-- Filter bar -->
     <div class="filter-bar">
-      <div aria-label="Filter projects by domain" class="filter-tabs" role="tablist">
+      <div :aria-label="t.projects.filterTabsAria" class="filter-tabs" role="tablist">
         <button
           v-for="tab in categoryTabs"
           :key="tab.id"
@@ -360,7 +360,7 @@
 .num,
 .flagship-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 4px 10px;
@@ -405,7 +405,7 @@
 
 .metric-chip {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--aurora-teal);
   background: var(--teal-soft);
@@ -435,7 +435,7 @@
 
 .tags span {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.05em;
   color: var(--ink-dim);
   border: 1px solid var(--hairline);
@@ -541,7 +541,7 @@
 .num-inline,
 .year-inline {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   color: var(--signal);
 }

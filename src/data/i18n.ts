@@ -14,6 +14,10 @@ export interface UiCopy {
     themeDark: string
     menu: string
     close: string
+    primaryNavAria: string
+    switchLanguageAria: string
+    openMenuAria: string
+    closeMenuAria: string
   }
   hero: {
     availability: string
@@ -27,6 +31,7 @@ export interface UiCopy {
     copyEmailCta: string
     emailCopied: string
     portholeRole: string
+    portraitAlt: string
     scrollHint: string
   }
   projects: {
@@ -36,6 +41,7 @@ export interface UiCopy {
     filterAll: string
     filterSystems: string
     filterWeb: string
+    filterTabsAria: string
     activeSkillPrefix: string
     clearFilter: string
     featuredLabel: string
@@ -48,6 +54,8 @@ export interface UiCopy {
     eyebrow: string
     title: string
     subtitle: string
+    scenariosAria: string
+    viewModeAria: string
     modeReport: string
     modeRaw: string
     componentLabel: string
@@ -105,6 +113,7 @@ export interface UiCopy {
     stackLabel: string
     problemTitle: string
     architectureTitle: string
+    architectureDiagramAria: string
     decisionsTitle: string
     outcomeTitle: string
     interactiveTitle: string
@@ -149,8 +158,18 @@ export interface UiCopy {
     hintSelect: string
     hintClose: string
   }
+  notFound: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    pathLabel: string
+    homeCta: string
+    projectsCta: string
+    cvCta: string
+  }
   footer: {
     note: string
+    email: string
     cv: string
     imprint: string
     privacy: string
@@ -172,6 +191,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       themeDark: 'Deep Space',
       menu: 'Menü',
       close: 'Schließen',
+      primaryNavAria: 'Hauptnavigation',
+      switchLanguageAria: 'Sprache auf Englisch wechseln',
+      openMenuAria: 'Menü öffnen',
+      closeMenuAria: 'Menü schließen',
     },
     hero: {
       availability: 'Offen für Frontend-, Fullstack- & Rust/Tauri-Rollen · Wuppertal / Remote',
@@ -182,10 +205,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       subcopy:
         'Seit 2018 im Web zu Hause — von produktiven Kundenlösungen bis zu getesteten Tauri- & systemd-Werkzeugen. Klare Architektur, spürbare Detailtiefe, kein unnötiger Ballast.',
       primaryCta: 'Projekte ansehen',
-      secondaryCta: 'Lebenslauf (CV)',
+      secondaryCta: 'Lebenslauf',
       copyEmailCta: 'E-Mail kopieren',
       emailCopied: 'E-Mail-Adresse kopiert: mail@dominik-webdeveloper.com',
       portholeRole: 'DÖRRIER · DEV-01',
+      portraitAlt: 'Porträt von Dominik Dörrier',
       scrollHint: 'Scrollen',
     },
     projects: {
@@ -196,6 +220,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterAll: 'Alle',
       filterSystems: 'Rust & Linux',
       filterWeb: 'Vue & TypeScript',
+      filterTabsAria: 'Projekte nach Bereich filtern',
       activeSkillPrefix: 'Filter aktiv:',
       clearFilter: 'Zurücksetzen',
       featuredLabel: 'Flagship Case Study',
@@ -209,6 +234,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       title: 'Wie Crashmon kryptische Linux-Logs lesbar macht',
       subtitle:
         'Wähle einen echten Vorfall und schalte zwischen roher `journalctl`-Ausgabe und der strukturierten Crashmon-Diagnose um.',
+      scenariosAria: 'Absturz-Szenarien',
+      viewModeAria: 'Ansichtsmodus',
       modeReport: 'Crashmon-Bericht',
       modeRaw: 'Rohes journalctl',
       componentLabel: 'Betroffene Komponente',
@@ -229,7 +256,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       nowStatus: 'Fokus: FIAE · Rust/Tauri · Testbare Web-Architektur',
       facts: {
         experienceLabel: 'Praxis seit',
-        experienceValue: '2018 (8+ Jahre)',
+        experienceValue: '2018 · 4 J. Solution Dev',
         locationLabel: 'Standort',
         locationValue: 'Wuppertal · Hybrid / Remote',
         languagesLabel: 'Sprachen',
@@ -268,6 +295,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       stackLabel: 'Technologien',
       problemTitle: '01 — Problem & Ausgangslage',
       architectureTitle: '02 — Systemarchitektur',
+      architectureDiagramAria: 'Architekturdiagramm',
       decisionsTitle: '03 — Zentrale Architekturentscheidungen',
       outcomeTitle: '04 — Ergebnis & Learnings',
       interactiveTitle: 'Interaktive Vorschau: Log-Klassifikation',
@@ -313,8 +341,18 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       hintSelect: 'Ausführen',
       hintClose: 'Schließen',
     },
+    notFound: {
+      eyebrow: '404 · SIGNAL VERLOREN',
+      title: 'Seite nicht gefunden',
+      subtitle: 'Die aufgerufene Adresse existiert nicht oder wurde verschoben.',
+      pathLabel: 'Angefragter Pfad',
+      homeCta: 'Zur Startseite',
+      projectsCta: 'Projekte ansehen',
+      cvCta: 'Lebenslauf',
+    },
     footer: {
       note: 'Persönliches Entwickler-Portfolio & Bewerbungsunterlage.',
+      email: 'E-Mail',
       cv: 'Lebenslauf',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
@@ -334,6 +372,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       themeDark: 'Deep Space',
       menu: 'Menu',
       close: 'Close',
+      primaryNavAria: 'Primary navigation',
+      switchLanguageAria: 'Switch language to German',
+      openMenuAria: 'Open menu',
+      closeMenuAria: 'Close menu',
     },
     hero: {
       availability: 'Open for Frontend, Fullstack & Rust/Tauri roles · Wuppertal / Remote',
@@ -348,6 +390,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyEmailCta: 'Copy email',
       emailCopied: 'Email copied: mail@dominik-webdeveloper.com',
       portholeRole: 'DÖRRIER · DEV-01',
+      portraitAlt: 'Portrait of Dominik Dörrier',
       scrollHint: 'Scroll',
     },
     projects: {
@@ -358,6 +401,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterAll: 'All',
       filterSystems: 'Rust & Linux',
       filterWeb: 'Vue & TypeScript',
+      filterTabsAria: 'Filter projects by domain',
       activeSkillPrefix: 'Filtered by:',
       clearFilter: 'Clear filter',
       featuredLabel: 'Flagship Case Study',
@@ -371,6 +415,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       title: 'How Crashmon turns cryptic Linux logs into clear reports',
       subtitle:
         'Pick an incident below and toggle between raw `journalctl` output and Crashmon’s structured diagnosis.',
+      scenariosAria: 'Crash scenarios',
+      viewModeAria: 'View mode',
       modeReport: 'Crashmon Report',
       modeRaw: 'Raw journalctl',
       componentLabel: 'Affected Component',
@@ -391,7 +437,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       nowStatus: 'Track: FIAE · Rust/Tauri · Testable Web Architecture',
       facts: {
         experienceLabel: 'Experience',
-        experienceValue: 'Since 2018 (8+ yrs)',
+        experienceValue: '2018 · 4 yrs Solution Dev',
         locationLabel: 'Base',
         locationValue: 'Wuppertal · Hybrid / Remote',
         languagesLabel: 'Languages',
@@ -430,6 +476,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       stackLabel: 'Stack',
       problemTitle: '01 — Problem & Context',
       architectureTitle: '02 — System Architecture',
+      architectureDiagramAria: 'Architecture diagram',
       decisionsTitle: '03 — Key Engineering Decisions',
       outcomeTitle: '04 — Outcome & Takeaways',
       interactiveTitle: 'Interactive Preview: Log Classification',
@@ -475,8 +522,18 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       hintSelect: 'Run',
       hintClose: 'Close',
     },
+    notFound: {
+      eyebrow: '404 · SIGNAL LOST',
+      title: 'Page not found',
+      subtitle: 'The requested URL does not exist or has moved.',
+      pathLabel: 'Requested path',
+      homeCta: 'Back home',
+      projectsCta: 'Explore work',
+      cvCta: 'Open CV',
+    },
     footer: {
       note: 'Personal developer portfolio and application showcase.',
+      email: 'Email',
       cv: 'CV',
       imprint: 'Impressum',
       privacy: 'Datenschutz',

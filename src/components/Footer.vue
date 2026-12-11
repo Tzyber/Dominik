@@ -8,7 +8,7 @@
 
       <div class="footer-links">
         <a :href="CONTACT.github" rel="noopener" target="_blank">GitHub</a>
-        <a :href="`mailto:${CONTACT.email}`">Email</a>
+        <a :href="`mailto:${CONTACT.email}`">{{ t.footer.email }}</a>
         <router-link to="/cv">{{ t.footer.cv }}</router-link>
         <span class="sep">/</span>
         <router-link to="/impressum">{{ t.footer.imprint }}</router-link>
@@ -50,7 +50,7 @@
 .copy {
   margin-top: 6px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }

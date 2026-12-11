@@ -10,15 +10,18 @@
   --hairline: rgba(140, 155, 220, 0.16);
   --hairline-strong: rgba(140, 155, 220, 0.30);
   --ink: #eef0f8;
-  --ink-dim: #9aa3c4;
-  --ink-faint: #677199;
+  --ink-dim: #a8b1d1;
+  --ink-faint: #8792ba;
 
   --signal: #7c8cff;
+  --on-signal: #060811;
   --signal-soft: rgba(124, 140, 255, 0.15);
   --aurora: #ff5c9a;
   --aurora-soft: rgba(255, 92, 154, 0.14);
   --aurora-teal: #3ee6c8;
   --teal-soft: rgba(62, 230, 200, 0.14);
+  --warning: #f6b94e;
+  --warning-soft: rgba(246, 185, 78, 0.14);
   --spotlight: rgba(124, 140, 255, 0.16);
   --grid-dot: rgba(140, 155, 220, 0.14);
   --hero-glow: rgba(124, 140, 255, 0.18);
@@ -37,15 +40,18 @@
   --hairline: rgba(25, 38, 82, 0.12);
   --hairline-strong: rgba(25, 38, 82, 0.24);
   --ink: #0f1529;
-  --ink-dim: #465070;
-  --ink-faint: #6e7898;
+  --ink-dim: #3d4766;
+  --ink-faint: #525c7c;
 
   --signal: #3c50e0;
+  --on-signal: #ffffff;
   --signal-soft: rgba(60, 80, 224, 0.10);
-  --aurora: #d62d73;
-  --aurora-soft: rgba(214, 45, 115, 0.10);
-  --aurora-teal: #0c8f7a;
-  --teal-soft: rgba(12, 143, 122, 0.10);
+  --aurora: #b81d5e;
+  --aurora-soft: rgba(184, 29, 94, 0.10);
+  --aurora-teal: #076b5b;
+  --teal-soft: rgba(7, 107, 91, 0.10);
+  --warning: #945600;
+  --warning-soft: rgba(148, 86, 0, 0.12);
   --spotlight: rgba(60, 80, 224, 0.10);
   --grid-dot: rgba(25, 38, 82, 0.11);
   --hero-glow: rgba(60, 80, 224, 0.10);
@@ -235,7 +241,7 @@ section.block {
 
 .btn-primary {
   background: var(--signal);
-  color: #ffffff;
+  color: var(--on-signal);
   font-weight: 700;
 
   &:hover {

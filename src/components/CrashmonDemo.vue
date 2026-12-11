@@ -10,7 +10,7 @@
     </div>
 
     <div class="demo-toolbar">
-      <div aria-label="Crash scenarios" class="scenario-tabs" role="tablist">
+      <div :aria-label="t.crashmonDemo.scenariosAria" class="scenario-tabs" role="tablist">
         <button
           v-for="scenario in CRASHMON_SCENARIOS"
           :key="scenario.id"
@@ -25,7 +25,7 @@
         </button>
       </div>
 
-      <div aria-label="View mode" class="mode-switch" role="group">
+      <div :aria-label="t.crashmonDemo.viewModeAria" class="mode-switch" role="group">
         <button
           :aria-pressed="mode === 'report'"
           :class="['mode-btn', { active: mode === 'report' }]"
@@ -122,7 +122,7 @@
 
 .demo-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--aurora-teal);
@@ -145,7 +145,7 @@
 
 .user-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: var(--aurora-teal);
   background: var(--teal-soft);
@@ -204,7 +204,7 @@
 }
 
 .sev-dot.warning {
-  background: #f6b94e;
+  background: var(--warning);
 }
 
 .mode-switch {
@@ -217,7 +217,7 @@
 
 .mode-btn {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.05em;
   padding: 6px 12px;
   border-radius: 7px;
@@ -230,7 +230,7 @@
 
 .mode-btn.active {
   background: var(--signal);
-  color: #ffffff;
+  color: var(--on-signal);
 }
 
 .inspector-window {
@@ -263,7 +263,7 @@
 
 .chrome-title {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--ink-dim);
   flex: 1;
   min-width: 0;
@@ -274,7 +274,7 @@
 
 .sev-pill {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   padding: 2px 8px;
   border-radius: 999px;
@@ -286,8 +286,8 @@
 }
 
 .sev-pill.warning {
-  color: #f6b94e;
-  background: rgba(246, 185, 78, 0.14);
+  color: var(--warning);
+  background: var(--warning-soft);
 }
 
 .report-view {
@@ -333,7 +333,7 @@
 .diag-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--signal);

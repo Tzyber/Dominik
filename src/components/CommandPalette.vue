@@ -409,7 +409,7 @@
 
 .kbd-esc {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-faint);
   border: 1px solid var(--hairline);
   border-radius: 6px;
@@ -425,7 +425,7 @@
 
 .palette-group {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -456,7 +456,7 @@
 
 .item-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--signal);
   background: var(--signal-soft);
   border: 1px solid var(--hairline);
@@ -477,7 +477,7 @@
 
 .item-hint {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--ink-faint);
   flex-shrink: 0;
 }
@@ -496,7 +496,7 @@
   padding: 10px 18px;
   border-top: 1px solid var(--hairline);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-faint);
 }
 

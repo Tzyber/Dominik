@@ -64,7 +64,7 @@
             <div class="ring outer" />
             <div class="ring" />
             <div class="disc">
-              <img alt="Portrait of Dominik Dörrier" class="figure" :src="meWebp">
+              <img :alt="t.hero.portraitAlt" class="figure" :src="meWebp">
             </div>
           </div>
 
@@ -288,8 +288,8 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.78fr);
+  gap: 40px;
   align-items: center;
   width: 100%;
 }
@@ -313,7 +313,7 @@
 
 .telemetry-coords {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
   margin-bottom: 14px;
@@ -360,9 +360,16 @@
 
 .cta-row {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 30px;
   flex-wrap: wrap;
+}
+
+.cta-row .btn {
+  padding: 11px 15px;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 /* ---------- Porthole Card ---------- */
@@ -394,7 +401,7 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
 }
@@ -452,7 +459,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
   text-transform: uppercase;
@@ -522,7 +529,7 @@
 
 .mini-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--signal);

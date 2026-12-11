@@ -1,6 +1,6 @@
 <template>
   <header class="site-header no-print">
-    <nav aria-label="Primary navigation" class="site-nav">
+    <nav :aria-label="t.nav.primaryNavAria" class="site-nav">
       <router-link class="brand" to="/">
         <span aria-hidden="true" class="brand-dot" />
         Dominik<span>.</span>Dörrier
@@ -29,7 +29,7 @@
         </button>
 
         <button
-          :aria-label="`Switch language (${appStore.locale.toUpperCase()})`"
+          :aria-label="t.nav.switchLanguageAria"
           class="util-btn"
           type="button"
           @click="appStore.toggleLocale"
@@ -82,7 +82,7 @@
 
       <button
         :aria-expanded="menuOpen"
-        aria-label="Toggle menu"
+        :aria-label="menuOpen ? t.nav.closeMenuAria : t.nav.openMenuAria"
         class="navtoggle"
         type="button"
         @click="menuOpen = !menuOpen"
@@ -109,7 +109,7 @@
             ⌘K {{ t.nav.commandHint }}
           </button>
           <button class="util-btn" type="button" @click="appStore.toggleLocale">
-            {{ appStore.locale === 'de' ? 'Switch to EN' : 'Auf DE wechseln' }}
+            {{ appStore.locale === 'de' ? 'English (EN)' : 'Deutsch (DE)' }}
           </button>
           <button class="util-btn" type="button" @click="appStore.toggleTheme">
             {{ appStore.theme === 'dark' ? t.nav.themeLight : t.nav.themeDark }}
@@ -197,13 +197,13 @@
   left: 0;
   right: 0;
   z-index: 60;
-  padding: 0 20px;
+  padding: 0 28px;
   pointer-events: none;
 }
 
 .site-nav {
   pointer-events: auto;
-  max-width: 1120px;
+  max-width: 1064px;
   margin: 0 auto;
   padding: 10px 14px 10px 18px;
   display: flex;
@@ -316,7 +316,7 @@
 
 .cmd-btn kbd {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   padding: 1px 5px;
   border-radius: 5px;
   border: 1px solid var(--hairline);
@@ -334,7 +334,6 @@
 @media (max-width: 920px) {
   .site-header {
     top: 10px;
-    padding: 0 14px;
   }
 
   .nav-center,
@@ -406,6 +405,12 @@
     font-size: 0.72rem;
     text-decoration: none;
     color: var(--ink-dim);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 0 18px;
   }
 }
 </style>

@@ -80,7 +80,7 @@
 
 .tl-role {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-faint);
   border: 1px solid var(--hairline);
   padding: 2px 8px;

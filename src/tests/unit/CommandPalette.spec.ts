@@ -1,6 +1,6 @@
-import { mount } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import CommandPalette from '@/components/CommandPalette.vue'
 import { useAppStore } from '@/stores/app'
@@ -16,11 +16,18 @@ const makeTestRouter = (): ReturnType<typeof createRouter> =>
   })
 
 describe('CommandPalette.vue', () => {
+  let wrapper: VueWrapper | null = null
+
   beforeEach(() => {
     setActivePinia(createPinia())
     const store = useAppStore()
     store.setLocale('en')
     store.setTheme('dark')
+  })
+
+  afterEach(() => {
+    wrapper?.unmount()
+    wrapper = null
   })
 
   it('opens via store, filters commands by search query, and switches theme/locale', async () => {
@@ -29,7 +36,7 @@ describe('CommandPalette.vue', () => {
     await router.isReady()
 
     const store = useAppStore()
-    const wrapper = mount(CommandPalette, {
+    wrapper = mount(CommandPalette, {
       global: {
         plugins: [router],
         stubs: {

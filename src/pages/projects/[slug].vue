@@ -69,7 +69,7 @@
           <h2>{{ t.caseStudy.architectureTitle }}</h2>
           <p>{{ l(project.caseStudy.architectureSummary) }}</p>
 
-          <div :aria-label="`${project.title} architecture diagram`" class="arch-diagram" role="img">
+          <div :aria-label="`${project.title} — ${t.caseStudy.architectureDiagramAria}`" class="arch-diagram" role="img">
             <div class="arch-flow">
               <template v-for="(node, index) in project.caseStudy.architectureNodes" :key="node.id">
                 <div :class="['arch-node', node.accent ?? 'signal']">
@@ -259,7 +259,7 @@
 .strip-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -329,7 +329,7 @@
 
 .node-idx {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   color: var(--signal);
 }
 
@@ -341,7 +341,7 @@
 
 .arch-node span:last-child {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-dim);
 }
 

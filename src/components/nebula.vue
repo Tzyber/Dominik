@@ -142,14 +142,14 @@
 
   const LIGHT_PALETTE: ThemePalette = {
     signal: '60, 80, 224',
-    teal: '12, 143, 122',
-    aurora: '214, 45, 115',
+    teal: '7, 107, 91',
+    aurora: '184, 29, 94',
     core: '15, 21, 41',
     meshAlpha: 0.16,
     ringAlpha: 0.28,
     glowInner: 'rgba(60, 80, 224, 0.14)',
-    glowMid: 'rgba(12, 143, 122, 0.09)',
-    glowAccent: 'rgba(214, 45, 115, 0.06)',
+    glowMid: 'rgba(7, 107, 91, 0.09)',
+    glowAccent: 'rgba(184, 29, 94, 0.06)',
     satelliteHead: '15, 21, 41',
   }
 

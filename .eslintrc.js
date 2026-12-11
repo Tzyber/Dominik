@@ -10,7 +10,8 @@ module.exports = {
     node: true,
   },
   extends: [
-    'vuetify',
+    'plugin:vue/vue3-recommended',
+    'standard',
     '@vue/eslint-config-typescript',
     './.eslintrc-auto-import.json',
     // Hinzufügen für striktere, typsichere Regeln
@@ -22,6 +23,33 @@ module.exports = {
     extraFileExtensions: ['.vue'],
   },
   rules: {
+    'no-void': 'off',
+    'comma-dangle': ['error', {
+      arrays: 'always-multiline',
+      objects: 'always-multiline',
+      imports: 'always-multiline',
+      exports: 'always-multiline',
+      functions: 'only-multiline',
+    }],
+    'arrow-parens': ['error', 'as-needed'],
+    'space-before-function-paren': [
+      'error',
+      {
+        anonymous: 'always',
+        named: 'always',
+        asyncArrow: 'always',
+      },
+    ],
+    'multiline-ternary': 'off',
+    'vue/attributes-order': ['error', {
+      alphabetical: true,
+    }],
+    'vue/singleline-html-element-content-newline': 'off',
+    'vue/multiline-html-element-content-newline': 'off',
+    'vue/max-attributes-per-line': ['error', {
+      singleline: 4,
+      multiline: 1,
+    }],
     'vue/multi-word-component-names': 'off',
     // Regel so ändern, dass nur mit _ beginnende Variablen ignoriert werden
     '@typescript-eslint/no-unused-vars': [
@@ -48,6 +76,14 @@ module.exports = {
         ecmaFeatures: {
           jsx: true,
         },
+      },
+      rules: {
+        indent: 'off',
+        'vue/script-indent': ['error', 2, {
+          baseIndent: 1,
+          switchCase: 1,
+          ignores: [],
+        }],
       },
     },
   ],
