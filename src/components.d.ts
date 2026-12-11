@@ -7,6 +7,8 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    CommandPalette: typeof import('./components/CommandPalette.vue')['default']
+    CrashmonDemo: typeof import('./components/CrashmonDemo.vue')['default']
     Footer: typeof import('./components/Footer.vue')['default']
     Navigation: typeof import('./components/Navigation.vue')['default']
     Nebula: typeof import('./components/nebula.vue')['default']
@@ -16,5 +18,6 @@ declare module 'vue' {
     Skills: typeof import('./components/skills.vue')['default']
     Starfield: typeof import('./components/Starfield.vue')['default']
     TimeLine: typeof import('./components/timeLine.vue')['default']
+    ToastBanner: typeof import('./components/ToastBanner.vue')['default']
   }
 }

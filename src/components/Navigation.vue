@@ -1,207 +1,411 @@
 <template>
-  <header class="site-header">
-    <nav class="site-nav">
-      <router-link
-        class="brand"
-        to="/"
-      >
+  <header class="site-header no-print">
+    <nav aria-label="Primary navigation" class="site-nav">
+      <router-link class="brand" to="/">
+        <span aria-hidden="true" class="brand-dot" />
         Dominik<span>.</span>Dörrier
       </router-link>
+
+      <div class="nav-center">
+        <router-link
+          v-for="item in navItems"
+          :key="item.label"
+          :class="['nav-link', { active: item.isActive }]"
+          :to="item.to"
+        >
+          {{ item.label }}
+        </router-link>
+      </div>
+
+      <div class="nav-utils">
+        <button
+          :aria-label="t.nav.commandHint"
+          class="util-btn cmd-btn"
+          type="button"
+          @click="appStore.openCommandPalette"
+        >
+          <span>{{ t.nav.commandHint }}</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button
+          :aria-label="`Switch language (${appStore.locale.toUpperCase()})`"
+          class="util-btn"
+          type="button"
+          @click="appStore.toggleLocale"
+        >
+          {{ appStore.locale.toUpperCase() }}
+        </button>
+
+        <button
+          :aria-label="appStore.theme === 'dark' ? t.nav.themeLight : t.nav.themeDark"
+          class="util-btn icon-btn"
+          :title="appStore.theme === 'dark' ? t.nav.themeLight : t.nav.themeDark"
+          type="button"
+          @click="appStore.toggleTheme"
+        >
+          <svg
+            v-if="appStore.theme === 'dark'"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg
+            v-else
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          v-if="appStore.theme === 'dark'"
+          :aria-label="appStore.particleVisible ? t.nav.starsOn : t.nav.starsOff"
+          :aria-pressed="appStore.particleVisible"
+          :class="['util-btn', 'icon-btn', { muted: !appStore.particleVisible }]"
+          :title="appStore.particleVisible ? t.nav.starsOn : t.nav.starsOff"
+          type="button"
+          @click="appStore.toggleParticles"
+        >
+          ✦
+        </button>
+      </div>
 
       <button
         :aria-expanded="menuOpen"
         aria-label="Toggle menu"
         class="navtoggle"
+        type="button"
         @click="menuOpen = !menuOpen"
       >
-        MENU
+        {{ menuOpen ? t.nav.close : t.nav.menu }}
       </button>
 
       <div
-        :class="['links', { open: menuOpen }]"
-        @click="onLinksClick"
+        v-if="menuOpen"
+        class="mobile-drawer"
+        @click="onDrawerClick"
       >
         <router-link
-          v-for="item in items"
-          :key="item.id"
-          :to="{ path: '/', hash: `#${item.id}` }"
+          v-for="item in navItems"
+          :key="`mob-${item.label}`"
+          class="mobile-link"
+          :to="item.to"
         >
-          {{ item.title }}
+          {{ item.label }}
         </router-link>
 
-        <button
-          :aria-pressed="appStore.particleVisible"
-          class="stars-toggle"
-          type="button"
-          @click.stop="appStore.toggleParticles"
-        >
-          ✦ Stars {{ appStore.particleVisible ? 'on' : 'off' }}
-        </button>
+        <div class="mobile-actions">
+          <button class="util-btn" type="button" @click="openPaletteFromMobile">
+            ⌘K {{ t.nav.commandHint }}
+          </button>
+          <button class="util-btn" type="button" @click="appStore.toggleLocale">
+            {{ appStore.locale === 'de' ? 'Switch to EN' : 'Auf DE wechseln' }}
+          </button>
+          <button class="util-btn" type="button" @click="appStore.toggleTheme">
+            {{ appStore.theme === 'dark' ? t.nav.themeLight : t.nav.themeDark }}
+          </button>
+          <button
+            v-if="appStore.theme === 'dark'"
+            class="util-btn"
+            type="button"
+            @click="appStore.toggleParticles"
+          >
+            ✦ {{ appStore.particleVisible ? t.nav.starsOn : t.nav.starsOff }}
+          </button>
+        </div>
 
-        <router-link
-          class="legal-link"
-          to="/impressum"
-        >
-          Impressum
-        </router-link>
-        <router-link
-          class="legal-link"
-          to="/datenschutz"
-        >
-          Datenschutz
-        </router-link>
+        <div class="mobile-legal">
+          <router-link class="legal-link" to="/impressum">Impressum</router-link>
+          <router-link class="legal-link" to="/datenschutz">Datenschutz</router-link>
+        </div>
       </div>
     </nav>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useAppStore } from '@/stores/app'
+  import { computed, ref } from 'vue'
+  import { useRoute } from 'vue-router'
+  import { useI18n } from '@/composables/useI18n'
+  import { useAppStore } from '@/stores/app'
 
-const appStore = useAppStore()
-const menuOpen = ref(false)
+  const appStore = useAppStore()
+  const route = useRoute()
+  const { t } = useI18n()
+  const menuOpen = ref(false)
 
-const items = [
-  { title: 'Home', id: 'home' },
-  { title: 'About', id: 'about' },
-  { title: 'Skills', id: 'skills' },
-  { title: 'Projects', id: 'projects' }
-]
-
-const onLinksClick = (e: MouseEvent): void => {
-  if ((e.target as HTMLElement).tagName === 'A') {
-    menuOpen.value = false
+  interface NavItem {
+    label: string
+    to: string | { path: string; hash: string }
+    isActive: boolean
   }
-}
+
+  const navItems = computed<NavItem[]>(() => [
+    {
+      label: t.value.nav.work,
+      to: { path: '/', hash: '#projects' },
+      isActive: route.path === '/' && route.hash === '#projects',
+    },
+    {
+      label: t.value.nav.about,
+      to: { path: '/', hash: '#about' },
+      isActive: route.path === '/' && route.hash === '#about',
+    },
+    {
+      label: t.value.nav.skills,
+      to: { path: '/', hash: '#skills' },
+      isActive: route.path === '/' && route.hash === '#skills',
+    },
+    {
+      label: t.value.nav.cv,
+      to: '/cv',
+      isActive: route.path === '/cv',
+    },
+    {
+      label: t.value.nav.contact,
+      to: { path: '/', hash: '#contact' },
+      isActive: route.path === '/' && route.hash === '#contact',
+    },
+  ])
+
+  const onDrawerClick = (e: MouseEvent): void => {
+    if ((e.target as HTMLElement).tagName === 'A') {
+      menuOpen.value = false
+    }
+  }
+
+  const openPaletteFromMobile = (): void => {
+    menuOpen.value = false
+    appStore.openCommandPalette()
+  }
 </script>
 
 <style scoped>
 .site-header {
   position: fixed;
-  top: 0;
+  top: 14px;
   left: 0;
   right: 0;
-  z-index: 50;
-  backdrop-filter: blur(12px);
-  background: linear-gradient(180deg, rgba(5, 7, 15, 0.82), rgba(5, 7, 15, 0.35));
-  border-bottom: 1px solid var(--hairline);
+  z-index: 60;
+  padding: 0 20px;
+  pointer-events: none;
 }
 
 .site-nav {
+  pointer-events: auto;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 28px;
+  padding: 10px 14px 10px 18px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+  font-size: 0.98rem;
   color: var(--ink);
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.brand span {
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aurora-teal);
+  box-shadow: 0 0 10px var(--aurora-teal);
+}
+
+.brand span:last-child {
   color: var(--signal);
 }
 
-.links {
-  margin-left: auto;
+.nav-center {
+  margin: 0 auto;
   display: flex;
-  gap: 6px;
   align-items: center;
+  gap: 4px;
 }
 
-.links a,
-.stars-toggle {
+.nav-link {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink-dim);
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  padding: 7px 11px;
+  border-radius: 9px;
+  transition: color 0.18s, background 0.18s;
 }
 
-.links a:hover,
-.links a:focus-visible,
-.stars-toggle:hover,
-.stars-toggle:focus-visible {
+.nav-link:hover,
+.nav-link.active {
   color: var(--ink);
+  background: var(--signal-soft);
+}
+
+.nav-utils {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.util-btn:hover,
+.util-btn:focus-visible {
+  color: var(--ink);
+  border-color: var(--signal);
   background: var(--signal-soft);
   outline: none;
 }
 
-.links a:focus-visible,
-.stars-toggle:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+.util-btn.muted {
+  opacity: 0.55;
 }
 
-.legal-link {
-  display: none;
+.icon-btn {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cmd-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+  color: var(--ink-faint);
 }
 
 .navtoggle {
   display: none;
 }
 
-@media (max-width: 860px) {
-  .links {
+.mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .site-header {
+    top: 10px;
+    padding: 0 14px;
+  }
+
+  .nav-center,
+  .nav-utils {
     display: none;
   }
 
-  .links.open {
-    display: flex;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    flex-direction: column;
-    align-items: stretch;
-    background: var(--deep);
-    border-bottom: 1px solid var(--hairline);
-    padding: 10px 20px 18px;
+  .navtoggle {
+    display: inline-flex;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
   }
 
-  .links.open .stars-toggle {
-    text-align: left;
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobile-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+  }
+
+  .mobile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .mobile-legal {
+    display: flex;
+    gap: 16px;
+    padding-top: 10px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hairline);
   }
 
   .legal-link {
-    display: block;
-    border-top: 1px solid var(--hairline);
-    margin-top: 6px;
-    padding-top: 12px;
-  }
-
-  .legal-link + .legal-link {
-    border-top: 0;
-    margin-top: 0;
-    padding-top: 8px;
-  }
-
-  .navtoggle {
-    display: block;
-    margin-left: auto;
-    background: none;
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    color: var(--ink);
-    padding: 8px 12px;
-    cursor: pointer;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    text-decoration: none;
+    color: var(--ink-dim);
   }
 }
 </style>

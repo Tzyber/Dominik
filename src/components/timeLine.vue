@@ -1,68 +1,40 @@
 <template>
   <div class="timeline">
     <div
-      v-for="event in timelineEvents"
+      v-for="event in TIMELINE_EVENTS"
       :key="event.title"
       :class="['tl-item', { now: event.now }]"
     >
-      <div class="tl-date">
-        {{ event.date }}
+      <div class="tl-head">
+        <span class="tl-date">{{ event.date }}</span>
+        <span class="tl-role">{{ l(event.role) }}</span>
       </div>
       <div class="tl-title">
         {{ event.title }}
       </div>
       <div class="tl-desc">
-        {{ event.description }}
+        {{ l(event.description) }}
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  const timelineEvents = [
-    {
-      title: 'Freelance',
-      description: 'Self-employed as web designer & developer.',
-      date: '— 2018',
-      now: false,
-    },
-    {
-      title: 'Mammut Media',
-      description: 'Web design and component/site development for clients.',
-      date: '2018 – 2019',
-      now: false,
-    },
-    {
-      title: 'Docunite GmbH',
-      description: 'Solution Developer (web development).',
-      date: '2020 – 2024',
-      now: false,
-    },
-    {
-      title: 'Umschulung',
-      description: 'Fachinformatiker Anwendungsentwicklung.',
-      date: '2025',
-      now: true,
-    },
-    {
-      title: 'Certification',
-      description: 'SAP Foundation Level.',
-      date: '2026',
-      now: false,
-    },
-  ]
+  import { useI18n } from '@/composables/useI18n'
+  import { TIMELINE_EVENTS } from '@/data/portfolio'
+
+  const { l } = useI18n()
 </script>
 
 <style scoped>
 .timeline {
-  margin-top: 8px;
-  border-left: 1px solid var(--hairline);
-  padding-left: 26px;
+  border-left: 1px solid var(--hairline-strong);
+  padding-left: 24px;
 }
 
 .tl-item {
   position: relative;
-  padding-bottom: 26px;
+  padding-bottom: 24px;
 }
 
 .tl-item:last-child {
@@ -72,36 +44,61 @@
 .tl-item::before {
   content: '';
   position: absolute;
-  left: -31px;
+  left: -29px;
   top: 6px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--deep);
-  border: 1px solid var(--signal);
+  border: 1.5px solid var(--signal);
   box-shadow: 0 0 0 3px var(--void);
 }
 
 .tl-item.now::before {
-  background: var(--signal);
-  box-shadow: 0 0 12px var(--signal);
+  background: var(--aurora-teal);
+  border-color: var(--aurora-teal);
+  box-shadow: 0 0 12px var(--aurora-teal);
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .tl-date {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--signal);
 }
 
+.tl-item.now .tl-date {
+  color: var(--aurora-teal);
+}
+
+.tl-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  border: 1px solid var(--hairline);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 .tl-title {
+  font-family: var(--font-display);
   font-weight: 600;
-  margin-top: 2px;
+  font-size: 1.04rem;
+  margin-top: 4px;
   color: var(--ink);
 }
 
 .tl-desc {
-  color: var(--ink-faint);
+  color: var(--ink-dim);
   font-size: 0.9rem;
+  line-height: 1.55;
+  margin-top: 2px;
 }
 </style>

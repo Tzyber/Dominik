@@ -1,5 +1,5 @@
 <template>
-  <main class="legal">
+  <div class="legal">
     <article class="legal-card">
       <h1>Impressum</h1>
 
@@ -13,7 +13,7 @@
       <h2>Kontakt</h2>
       <p>
         Telefon: 01525 281 38 04<br>
-        E-Mail: mail@dominik-webdeveloper.com
+        E-Mail: <a href="mailto:mail@dominik-webdeveloper.com">mail@dominik-webdeveloper.com</a>
       </p>
 
       <h2>Redaktionell verantwortlich</h2>
@@ -27,7 +27,7 @@
 
       <router-link class="back" to="/">← Zurück zur Startseite</router-link>
     </article>
-  </main>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -44,11 +44,12 @@
 .legal-card {
   width: 100%;
   max-width: 760px;
-  background: var(--panel, #10152a);
-  border: 1px solid var(--hairline, rgba(140, 155, 220, 0.14));
+  background: var(--panel);
+  border: 1px solid var(--hairline);
   border-radius: 16px;
   padding: 40px;
-  box-shadow: 0 0 60px rgba(124, 60, 180, 0.15);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
 }
 .legal-card h1 {
   font-family: var(--font-display, sans-serif);
@@ -61,11 +62,11 @@
   margin: 1.75rem 0 0.5rem;
 }
 .legal-card p {
-  color: var(--ink-dim, #9aa3c4);
+  color: var(--ink-dim);
   margin-bottom: 0.5rem;
   line-height: 1.7;
 }
-.legal-card a { color: var(--signal, #7c8cff); }
+.legal-card a { color: var(--signal); }
 .legal-card .source { font-size: 0.85rem; margin-top: 1.5rem; }
 .legal-card .back {
   display: inline-block;
@@ -74,7 +75,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-decoration: none;
-  color: var(--signal, #7c8cff);
+  color: var(--signal);
 }
 .legal-card .back:hover { text-decoration: underline; }
 </style>
